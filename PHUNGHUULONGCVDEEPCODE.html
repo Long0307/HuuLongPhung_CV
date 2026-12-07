@@ -1,0 +1,642 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CV Phùng Hữu Long - Giảng viên Lập trình">
+    <title>CV - Phùng Hữu Long</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #142b4a;
+            --blue: #2463a6;
+            --light-blue: #eaf1f8;
+            --text: #263445;
+            --muted: #64748b;
+            --line: #dce4ed;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #e9edf2;
+            font-family: 'Be Vietnam Pro', Arial, sans-serif;
+            color: var(--text);
+            line-height: 1.65;
+            padding: 30px 12px;
+        }
+
+        /* CV LAYOUT */
+        .cv {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            background: var(--white);
+            display: grid;
+            grid-template-columns: 34% 66%;
+            box-shadow: 0 8px 35px rgba(0, 0, 0, 0.12);
+            overflow: hidden;
+        }
+
+        /* LEFT SIDEBAR */
+        .sidebar {
+            background: var(--navy);
+            color: var(--white);
+            padding: 32px 24px;
+        }
+
+        /* AVATAR */
+        .avatar-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 22px;
+        }
+
+        .avatar {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center 30%;
+            border: 4px solid #a9c8ec;
+            background: white;
+            display: block;
+        }
+
+        .name {
+            font-size: 27px;
+            font-weight: 800;
+            line-height: 1.3;
+            letter-spacing: 0.3px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .position {
+            color: #a9c8ec;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        .sidebar-section {
+            margin-top: 28px;
+        }
+
+        .sidebar-title {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            border-bottom: 2px solid #6e91b8;
+            padding-bottom: 8px;
+            margin-bottom: 14px;
+        }
+
+        .contact-item {
+            font-size: 10.5px;
+            margin-bottom: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-label {
+            display: block;
+            color: #a9c8ec;
+            font-size: 9px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .skill {
+            margin-bottom: 13px;
+        }
+
+        .skill strong {
+            display: block;
+            font-size: 10.5px;
+            margin-bottom: 3px;
+            color: #ffffff;
+        }
+
+        .skill span {
+            display: block;
+            color: #d0dceb;
+            font-size: 9.5px;
+            line-height: 1.7;
+        }
+
+        .language-item {
+            font-size: 10.5px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .language-item span {
+            display: block;
+            color: #b9cce1;
+            font-size: 9.5px;
+            font-weight: 400;
+        }
+
+        /* MAIN CONTENT */
+        .main {
+            padding: 36px 30px;
+        }
+
+        .main-header {
+            border-bottom: 3px solid var(--blue);
+            padding-bottom: 17px;
+            margin-bottom: 22px;
+        }
+
+        .main-header h1 {
+            font-size: 23px;
+            color: var(--navy);
+            font-weight: 800;
+            letter-spacing: 0.2px;
+            line-height: 1.4;
+        }
+
+        .main-header p {
+            font-size: 10.5px;
+            color: var(--blue);
+            font-weight: 600;
+            margin-top: 5px;
+            letter-spacing: 0.5px;
+        }
+
+        .section {
+            margin-bottom: 22px;
+        }
+
+        .section-title {
+            color: var(--navy);
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .section-title::after {
+            content: "";
+            height: 1px;
+            background: var(--line);
+            flex: 1;
+        }
+
+        .summary {
+            font-size: 10.5px;
+            text-align: justify;
+            color: #435266;
+            line-height: 1.8;
+        }
+
+        /* EXPERIENCE */
+        .job {
+            margin-bottom: 18px;
+            padding-left: 12px;
+            border-left: 2px solid #c7d8eb;
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .company {
+            font-size: 11.5px;
+            color: var(--navy);
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .date {
+            color: var(--blue);
+            font-size: 9.5px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .job-role {
+            font-size: 10.5px;
+            font-weight: 700;
+            margin: 3px 0 5px;
+            color: #34465d;
+        }
+
+        .audience {
+            color: var(--muted);
+            font-size: 9.5px;
+            font-style: italic;
+            margin-bottom: 6px;
+        }
+
+        ul {
+            padding-left: 16px;
+        }
+
+        li {
+            font-size: 9.8px;
+            margin-bottom: 3px;
+            color: #435266;
+            text-align: justify;
+            line-height: 1.65;
+        }
+
+        /* EDUCATION */
+        .edu {
+            margin-bottom: 13px;
+        }
+
+        .edu-name {
+            font-size: 10.5px;
+            font-weight: 800;
+            color: var(--navy);
+        }
+
+        .edu-degree {
+            font-size: 10px;
+            color: #435266;
+        }
+
+        .edu-meta {
+            font-size: 9.5px;
+            color: var(--muted);
+        }
+
+        /* TAGS */
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tag {
+            background: var(--light-blue);
+            color: var(--navy);
+            font-size: 9px;
+            padding: 4px 9px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        /* PRINT */
+        @media print {
+            @page {
+                size: A4;
+                margin: 0;
+            }
+
+            html, body {
+                width: 210mm;
+                margin: 0;
+                padding: 0;
+                background: white;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+
+            .cv {
+                width: 210mm;
+                min-height: 297mm;
+                margin: 0;
+                box-shadow: none;
+                overflow: visible;
+            }
+
+            .sidebar,
+            .main {
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+
+            .job,
+            .edu {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+        }
+
+        /* RESPONSIVE */
+        @media screen and (max-width: 800px) {
+            body {
+                padding: 12px;
+            }
+
+            .cv {
+                width: 100%;
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar,
+            .main {
+                padding: 25px;
+            }
+
+            .main-header h1 {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="cv">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <!-- AVATAR -->
+        <div class="avatar-wrapper">
+            <img
+                src="avatar.png"
+                alt="Ảnh đại diện Phùng Hữu Long"
+                class="avatar"
+            >
+        </div>
+
+        <!-- NAME -->
+        <div class="name">
+            PHÙNG<br>HỮU LONG
+        </div>
+
+        <div class="position">
+            Programming Lecturer
+        </div>
+
+        <!-- CONTACT -->
+        <div class="sidebar-section">
+            <div class="sidebar-title">Thông tin liên hệ</div>
+
+            <div class="contact-item">
+                <span class="contact-label">Điện thoại</span>
+                0375769686
+            </div>
+
+            <div class="contact-item">
+                <span class="contact-label">Email</span>
+                phunglongtn@gmail.com
+            </div>
+
+            <div class="contact-item">
+                <span class="contact-label">Địa điểm</span>
+                Hà Nội, Việt Nam
+            </div>
+
+            <div class="contact-item">
+                <span class="contact-label">Hình thức làm việc</span>
+                Bán thời gian – Buổi tối và cuối tuần
+            </div>
+        </div>
+
+        <!-- PROGRAMMING SKILLS -->
+        <div class="sidebar-section">
+            <div class="sidebar-title">Kỹ năng lập trình</div>
+
+            <div class="skill">
+                <strong>Ngôn ngữ lập trình</strong>
+                <span>Python, JavaScript, PHP, SQL</span>
+            </div>
+
+            <div class="skill">
+                <strong>Framework</strong>
+                <span>Django, Flask, Laravel, NodeJS</span>
+            </div>
+
+            <div class="skill">
+                <strong>Web Development</strong>
+                <span>HTML, CSS, MySQL, REST API</span>
+            </div>
+
+            <div class="skill">
+                <strong>Artificial Intelligence</strong>
+                <span>Machine Learning, Deep Learning, Computer Vision</span>
+            </div>
+
+            <div class="skill">
+                <strong>Development Tools</strong>
+                <span>Git, Linux, Ubuntu, VS Code</span>
+            </div>
+        </div>
+
+        <!-- CERTIFICATES -->
+        <div class="sidebar-section">
+            <div class="sidebar-title">Chứng chỉ ngoại ngữ</div>
+
+            <div class="language-item">
+                IELTS 5.5
+                <span>Tiếng Anh</span>
+            </div>
+
+            <div class="language-item">
+                TOPIK cấp 3
+                <span>Tiếng Hàn</span>
+            </div>
+        </div>
+
+        <!-- TEACHING SKILLS -->
+        <div class="sidebar-section">
+            <div class="sidebar-title">Kỹ năng giảng dạy</div>
+
+            <div class="skill">
+                <span>
+                    Truyền đạt kiến thức kỹ thuật<br>
+                    Thiết kế bài tập thực hành<br>
+                    Hướng dẫn phát triển dự án<br>
+                    Debugging và giải quyết vấn đề<br>
+                    Theo dõi tiến độ học viên
+                </span>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- HEADER -->
+        <header class="main-header">
+            <h1>GIẢNG VIÊN LẬP TRÌNH</h1>
+            <p>PROGRAMMING LECTURER</p>
+        </header>
+
+        <!-- PROFILE -->
+        <section class="section">
+            <h2 class="section-title">Giới thiệu bản thân</h2>
+
+            <p class="summary">
+                Thạc sĩ Trí tuệ nhân tạo và Khoa học máy tính tại Đại học
+                Ulsan, Hàn Quốc, có nền tảng chuyên môn về Công nghệ thông tin,
+                Lập trình và Trí tuệ nhân tạo. Có kinh nghiệm trực tiếp giảng
+                dạy tại ITPlus, Học viện NodeJS Việt Nam và MindX cho đối tượng
+                sinh viên đại học và người đi làm. Đã giảng dạy các nội dung
+                Python, PHP, JavaScript, NodeJS, MySQL và lập trình web cơ bản.
+                Có khả năng xây dựng bài tập thực hành, hướng dẫn phát triển
+                ứng dụng và hỗ trợ học viên xử lý vấn đề trong quá trình lập trình.
+            </p>
+        </section>
+
+        <!-- TEACHING EXPERIENCE -->
+        <section class="section">
+            <h2 class="section-title">Kinh nghiệm giảng dạy</h2>
+
+            <!-- MINDX -->
+            <div class="job">
+                <div class="job-header">
+                    <div class="company">MINDX</div>
+                    <div class="date">10/2025 – 08/2026</div>
+                </div>
+
+                <div class="job-role">Giảng viên lập trình</div>
+
+                <div class="audience">
+                    Đối tượng: Học sinh cấp 2 và cấp 3
+                </div>
+
+                <ul>
+                    <li>Giảng dạy cơ sở dữ liệu MySQL và lập trình web cơ bản.</li>
+                    <li>Tham gia giảng dạy các khóa học thuộc chương trình Khoa học máy tính của trung tâm.</li>
+                    <li>Hướng dẫn tư duy lập trình và phương pháp giải quyết vấn đề thông qua bài tập.</li>
+                    <li>Giải thích kiến thức kỹ thuật bằng ví dụ thực tế phù hợp với trình độ học viên.</li>
+                    <li>Theo dõi tiến độ, đánh giá mức độ hiểu bài và hỗ trợ học viên thực hành.</li>
+                </ul>
+            </div>
+
+            <!-- NODEJS ACADEMY -->
+            <div class="job">
+                <div class="job-header">
+                    <div class="company">HỌC VIỆN NODEJS VIỆT NAM</div>
+                    <div class="date">09/2022 – 08/2023</div>
+                </div>
+
+                <div class="job-role">Giảng viên JavaScript & NodeJS</div>
+
+                <div class="audience">
+                    Đối tượng: Sinh viên đại học và người đi làm
+                </div>
+
+                <ul>
+                    <li>Giảng dạy HTML, CSS, JavaScript và NodeJS.</li>
+                    <li>Hướng dẫn cú pháp JavaScript, xử lý bất đồng bộ và môi trường NodeJS.</li>
+                    <li>Hướng dẫn xây dựng các chức năng phía máy chủ bằng NodeJS.</li>
+                    <li>Hướng dẫn học viên đọc hiểu mã nguồn, Debugging và xử lý lỗi.</li>
+                    <li>Truyền đạt tư duy tổ chức mã nguồn và cấu trúc ứng dụng.</li>
+                </ul>
+            </div>
+
+            <!-- ITPLUS -->
+            <div class="job">
+                <div class="job-header">
+                    <div class="company">ITPLUS</div>
+                    <div class="date">01/2021 – 05/2023</div>
+                </div>
+
+                <div class="job-role">Giảng viên Python & PHP</div>
+
+                <div class="audience">
+                    Đối tượng: Sinh viên đại học và người đi làm
+                </div>
+
+                <ul>
+                    <li>Giảng dạy Python cơ bản và phát triển ứng dụng web với Django.</li>
+                    <li>Giảng dạy PHP cơ bản và phát triển ứng dụng web với Laravel.</li>
+                    <li>Hướng dẫn cú pháp, kiểu dữ liệu, cấu trúc dữ liệu, hàm và tư duy lập trình.</li>
+                    <li>Thiết kế bài tập thực hành theo từng chủ đề.</li>
+                    <li>Hướng dẫn học viên xây dựng chương trình và ứng dụng quy mô nhỏ.</li>
+                    <li>Hỗ trợ Debugging, cải thiện chất lượng mã nguồn và giải quyết bài toán thực tế.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- PROFESSIONAL EXPERIENCE -->
+        <section class="section">
+            <h2 class="section-title">Kinh nghiệm chuyên môn</h2>
+
+            <div class="job">
+                <div class="job-role">AI Engineer / Data Engineer</div>
+
+                <ul>
+                    <li>Phát triển ứng dụng bằng Python, Django, Flask, Laravel và Spring.</li>
+                    <li>Nghiên cứu và triển khai các mô hình Machine Learning và Deep Learning.</li>
+                    <li>Ứng dụng Computer Vision và YOLO trong nhận diện hình ảnh, phát hiện khói và cháy rừng.</li>
+                    <li>Xử lý dữ liệu, làm việc với SQL và cơ sở dữ liệu.</li>
+                    <li>Triển khai ứng dụng trên môi trường Linux và Ubuntu.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section class="section">
+            <h2 class="section-title">Học vấn</h2>
+
+            <div class="edu">
+                <div class="edu-name">ĐẠI HỌC ULSAN – HÀN QUỐC</div>
+
+                <div class="edu-degree">
+                    Thạc sĩ Trí tuệ nhân tạo và Khoa học máy tính
+                </div>
+
+                <div class="edu-meta">
+                    2023 – 2025 | GPA: 3.5/4.5
+                </div>
+            </div>
+
+            <div class="edu">
+                <div class="edu-name">
+                    ĐẠI HỌC KINH DOANH VÀ CÔNG NGHỆ HÀ NỘI
+                </div>
+
+                <div class="edu-degree">
+                    Kỹ sư Công nghệ thông tin
+                </div>
+
+                <div class="edu-meta">
+                    2018 – 2022 | GPA: 7.7/10
+                </div>
+            </div>
+        </section>
+
+        <!-- TEACHING DIRECTION -->
+        <section class="section">
+            <h2 class="section-title">Định hướng giảng dạy</h2>
+
+            <div class="tag-list">
+                <span class="tag">Python</span>
+                <span class="tag">Django</span>
+                <span class="tag">PHP</span>
+                <span class="tag">Laravel</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">NodeJS</span>
+                <span class="tag">MySQL</span>
+                <span class="tag">Web Development</span>
+                <span class="tag">AI & Computer Vision</span>
+            </div>
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
